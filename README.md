@@ -1,67 +1,79 @@
-<div align="center">
-  <br />
-  <h1>LAPORAN PRAKTIKUM <br> APLIKASI BERBASIS PLATFORM </h1>
-  <br />
-  <h3>MODUL 11 12 13 <br> Laravel dan Database </h3>
-  <br />
-  <img width="512" height="512" alt="telyu" src="https://github.com/user-attachments/assets/724a3291-bcf9-448d-a395-3886a8659d79" />
-  <br />
-  <br />
-  <br />
-  <h3>Disusun Oleh :</h3>
-  <p>
-    <strong>Muhammad Aulia Muzzaki Nugraha</strong>
-    <br>
-    <strong>2311102051</strong>
-    <br>
-    <strong>S1 IF-11-REG05</strong>
-  </p>
-  <br />
-  <h3>Dosen Pengampu :</h3>
-  <p>
-    <strong>Dedi Agung Prabowo, S.Kom., M.Kom</strong>
-  </p>
-  <br />
-  <br />
-  <h4>Asisten Praktikum :</h4>
-  <strong>Apri Pandu Wicaksono </strong>
-  <br>
-  <strong>Hamka Zaenul Ardi</strong>
-  <br />
-  <h3>LABORATORIUM HIGH PERFORMANCE <br>FAKULTAS INFORMATIKA <br>UNIVERSITAS TELKOM PURWOKERTO <br>2026 </h3>
-</div>
+### 1. Persiapan
+Pastikan software berikut sudah terpasang:
 
-<hr>
+- PHP 8.2+
+- Composer
+- Node.js dan npm
+- MySQL
 
-# Dasar Teori
+### 2. Install dependency project
+Jalankan perintah berikut di root project:
 
-## Laravel
-Laravel adalah framework PHP berbasis arsitektur MVC (Model-View-Controller) yang mempermudah pengembangan aplikasi web secara terstruktur.
-Pada program ini, Laravel digunakan untuk:
+```bash
+composer install
+npm install
+```
 
-- Mengatur alur URL melalui routing.
-- Memisahkan logika bisnis pada controller.
-- Mengelola data melalui model Eloquent ORM.
-- Menampilkan antarmuka dengan Blade template.
-- Menyediakan autentikasi (login, register, lupa password) secara cepat.
+### 3. Konfigurasi environment
+Salin file env, lalu generate application key:
 
-Dengan konsep tersebut, kode menjadi lebih rapi, mudah dipelihara, dan cocok untuk pengembangan aplikasi katalog produk.
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Database
-Database adalah sistem penyimpanan data terstruktur yang memungkinkan data disimpan, dicari, dan dikelola secara konsisten.
-Program ini menggunakan database relasional (MySQL) dengan tabel utama seperti:
+Jika menggunakan Windows PowerShell bisa memakai:
 
-- `users` untuk data akun admin/pengguna.
-- `categories` untuk data kategori produk.
-- `products` untuk data produk makanan.
-- `password_reset_tokens` untuk proses reset password.
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-Relasi utama pada aplikasi adalah satu kategori memiliki banyak produk (one-to-many), sehingga data lebih terorganisir dan tidak redundan.
+Setelah itu sesuaikan konfigurasi database pada file `.env`:
 
-## Kaitan Dasar Teori dengan Program
-Penerapan Laravel dan database pada program Festival Kuliner Ngawi Timur memungkinkan fitur publik dan admin berjalan terintegrasi, seperti menampilkan katalog produk, filter kategori, CRUD data admin, serta autentikasi dan pengiriman email reset password.
+- `DB_DATABASE`
+- `DB_USERNAME`
+- `DB_PASSWORD`
 
+### 4. Migrasi dan seeding database
+Jalankan migrasi serta data awal:
 
+```bash
+php artisan migrate --seed
+php artisan storage:link
+```
+
+### 5. Menjalankan aplikasi
+Gunakan 2 terminal:
+
+Terminal 1 (Vite dev server):
+
+```bash
+npm run dev
+```
+
+Terminal 2 (Laravel server):
+
+```bash
+php artisan serve
+```
+
+Aplikasi dapat diakses di:
+
+- `http://127.0.0.1:8000`
+
+### 6. Akun admin bawaan (hasil seeder)
+
+- Email: `admin@festival-ngawi.id`
+- Password: `password123`
+
+### 7. Perintah tambahan (opsional)
+
+```bash
+php artisan test
+php artisan config:clear
+php artisan cache:clear
+```
 ### Screenshot Output
 
 #### Halaman Publik
@@ -111,9 +123,3 @@ Penerapan Laravel dan database pada program Festival Kuliner Ngawi Timur memungk
 
 15. **editProduk.jpeg** - Form edit produk pada panel admin.
 <img src="assets/editProduk.jpeg" alt="editProduk" style="width:100%; max-width:900px;">
-
-### Penjelasan Program
-Aplikasi ini merupakan website katalog Festival Kuliner Ngawi Timur dengan dua sisi utama, yaitu halaman publik dan panel admin.
-Halaman publik menampilkan informasi festival, daftar produk, detail produk, serta pagination untuk memudahkan navigasi data.
-Panel admin digunakan untuk mengelola kategori dan produk (tambah, ubah, hapus), termasuk upload gambar produk.
-Sistem autentikasi juga sudah mendukung pendaftaran akun baru dan reset password melalui email.
